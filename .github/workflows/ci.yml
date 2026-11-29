@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# The plugin is tested against the current Kiosko (SDK, drawing kit, libs),
+# checked out next to it the same way plugin development is set up locally:
+#   kiosko/  and  kiosko-plugins/<this repo>/
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: kiosko-plugins/${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kiosko-plugins/${{ github.event.repository.name }}
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/kiosko
+          path: kiosko
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+        working-directory: kiosko
+      - run: npm run dev:link
+        working-directory: kiosko
+      # jsQR, the tests' QR decoder (a devDependency), is this plugin's only package of its own:
+      # unpacked into its node_modules, the rest still comes from ../kiosko's.
+      - name: Test-only dependencies
+        shell: bash
+        run: |
+          mkdir -p node_modules/jsqr
+          cd node_modules/jsqr
+          npm pack jsqr@1.4.0 --silent
+          tar -xzf jsqr-1.4.0.tgz --strip-components=1
+          rm jsqr-1.4.0.tgz
+      - run: npm run check
+      - run: npm test
+      - run: npm run build

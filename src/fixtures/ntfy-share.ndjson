@@ -1,0 +1,9 @@
+{"id":"o1","time":1795945200,"event":"open","topic":"share-to-panel-k3x9"}
+{"id":"m1","time":1795945260,"expires":1795988460,"event":"message","topic":"share-to-panel-k3x9","title":"Kiosko plugin store","message":"https://kioskolcd.dev/store/"}
+{"id":"m2","time":1795945320,"expires":1795988520,"event":"message","topic":"share-to-panel-k3x9","message":"Llamar al fontanero antes de las 12: 600 123 456"}
+{"id":"m3","time":1795945380,"expires":1795988580,"event":"message","topic":"share-to-panel-k3x9","message":"{\"text\":\"WIFI:T:WPA;S:Casa-Invitados;P:limonada\\\\;2026;;\",\"title\":\"Guests\",\"ttlMs\":7200000}"}
+{"id":"m4","time":1795945440,"expires":1795988640,"event":"message","topic":"share-to-panel-k3x9","message":"javascript:alert(document.cookie)"}
+{"id":"k1","time":1795945470,"event":"keepalive","topic":"share-to-panel-k3x9"}
+{"id":"m5","time":1795945500,"expires":1795988700,"event":"message","topic":"share-to-panel-k3x9","title":"Ana","message":"Mira esto","click":"https://example.org/receta?id=42"}
+{"id":"d1","time":1795945530,"event":"message_delete","topic":"share-to-panel-k3x9","sequence_id":"m2"}
+not json: a proxy banner

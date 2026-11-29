@@ -1,0 +1,610 @@
+{
+  "manifest": 1,
+  "id": "share",
+  "package": "kiosko-plugin-share",
+  "name": {
+    "en": "Pásalo al panel (share to the panel)",
+    "es": "Pásalo al panel",
+    "de": "Pásalo al panel (aufs Panel teilen)",
+    "zh-Hans": "Pásalo al panel（分享到面板）",
+    "zh-Hant": "Pásalo al panel（分享到面板）"
+  },
+  "version": "0.1.0",
+  "description": {
+    "en": "Send a link or a short text from your phone or computer, and the panel shows it big with a QR code another device can scan from across the room. By push (an iOS Shortcut, Android, curl), an ntfy topic (the phone's share menu) or your calendar (the next call's Teams, Meet, Zoom or Jitsi link). Wi-Fi codes become a «join the Wi-Fi» card.",
+    "es": "Envía un enlace o un texto corto desde el móvil o el ordenador y el panel lo muestra en grande con un código QR que otro dispositivo puede escanear desde el otro lado de la sala. Por push (un atajo de iOS, Android, curl), un tema de ntfy (el menú Compartir del móvil) o tu calendario (el enlace de Teams, Meet, Zoom o Jitsi de la próxima llamada). Los códigos de Wi-Fi salen como una tarjeta «Conéctate a la Wi-Fi».",
+    "de": "Sende einen Link oder einen kurzen Text vom Handy oder Computer, und das Panel zeigt ihn groß mit einem QR-Code, den ein anderes Gerät quer durch den Raum scannt. Per Push (iOS-Kurzbefehl, Android, curl), über ein ntfy-Thema (das Teilen-Menü des Handys) oder aus dem Kalender (der Teams-, Meet-, Zoom- oder Jitsi-Link des nächsten Anrufs). WLAN-Codes werden zur Karte «Mit dem WLAN verbinden».",
+    "zh-Hans": "从手机或电脑发送一个链接或一段短文字，面板就会大字显示，并附上二维码，另一台设备隔着房间也能扫描。可通过推送（iOS 快捷指令、Android、curl）、ntfy 主题（手机的分享菜单）或日历（下一场通话的 Teams、Meet、Zoom 或 Jitsi 链接）。Wi-Fi 码会显示为“连接 Wi-Fi”卡片。",
+    "zh-Hant": "從手機或電腦傳送一個連結或一段短文字，面板就會大字顯示，並附上條碼，另一台裝置隔著房間也能掃描。可透過推送（iOS 捷徑、Android、curl）、ntfy 主題（手機的分享選單）或行事曆（下一場通話的 Teams、Meet、Zoom 或 Jitsi 連結）。Wi-Fi 碼會顯示為「連線 Wi-Fi」卡片。"
+  },
+  "author": "Loksly",
+  "license": "MIT",
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-share#readme",
+  "repository": "https://github.com/kiosko-lcd/kiosko-plugin-share",
+  "icon": "qr-code",
+  "sdk": "^0.2.0",
+  "platforms": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "categories": [
+    "productivity"
+  ],
+  "tags": [
+    "qr",
+    "share",
+    "link",
+    "wifi",
+    "push",
+    "ntfy",
+    "phone",
+    "meeting",
+    "teams",
+    "zoom",
+    "meet",
+    "jitsi",
+    "calendar"
+  ],
+  "permissions": {
+    "network": [
+      "ntfy.sh",
+      "user"
+    ]
+  },
+  "riskyOptions": [
+    {
+      "path": "share/ntfy: url",
+      "risk": [
+        "network"
+      ],
+      "secret": false
+    },
+    {
+      "path": "share/ntfy: token",
+      "risk": [],
+      "secret": true
+    }
+  ],
+  "requires": [],
+  "optional": [
+    {
+      "type": "core/push",
+      "plugin": "core"
+    },
+    {
+      "type": "calendar/events",
+      "plugin": "calendar"
+    }
+  ],
+  "widgets": [
+    {
+      "type": "share/qr",
+      "name": {
+        "en": "Pásalo al panel (share a link)",
+        "es": "Pásalo al panel",
+        "de": "Pásalo al panel (Link teilen)",
+        "zh-Hans": "Pásalo al panel（分享链接）",
+        "zh-Hant": "Pásalo al panel（分享連結）"
+      },
+      "description": {
+        "en": "Send a link or a short text from your phone or computer, and the panel shows it big with a QR code another device can scan from across the room: by push (an iOS Shortcut, Android, curl) or an ntfy topic (the phone's share menu). Wi-Fi codes become a «join the Wi-Fi» card. Only web, Wi-Fi, phone, e-mail and map links become a QR, and the domain is always in sight.",
+        "es": "Envía un enlace o un texto corto desde el móvil o el ordenador y el panel lo muestra en grande con un código QR que otro dispositivo puede escanear desde el otro lado de la sala: por push (un atajo de iOS, Android, curl) o un tema de ntfy (el menú Compartir del móvil). Los códigos de Wi-Fi salen como una tarjeta «Conéctate a la Wi-Fi». Solo los enlaces web, de Wi-Fi, teléfono, correo y mapas se convierten en QR, y el dominio siempre está a la vista.",
+        "de": "Sende einen Link oder einen kurzen Text vom Handy oder Computer, und das Panel zeigt ihn groß mit einem QR-Code, den ein anderes Gerät quer durch den Raum scannt: per Push (iOS-Kurzbefehl, Android, curl) oder über ein ntfy-Thema (das Teilen-Menü des Handys). WLAN-Codes werden zur Karte «Mit dem WLAN verbinden». Nur Web-, WLAN-, Telefon-, E-Mail- und Kartenlinks werden zum QR, und die Domain ist immer zu sehen.",
+        "zh-Hans": "从手机或电脑发送一个链接或一段短文字，面板就会大字显示，并附上二维码，另一台设备隔着房间也能扫描：通过推送（iOS 快捷指令、Android、curl）或 ntfy 主题（手机的分享菜单）。Wi-Fi 码会显示为“连接 Wi-Fi”卡片。只有网页、Wi-Fi、电话、邮件和地图链接会转成二维码，且域名始终清楚可见。",
+        "zh-Hant": "從手機或電腦傳送一個連結或一段短文字，面板就會大字顯示，並附上條碼，另一台裝置隔著房間也能掃描：透過推送（iOS 捷徑、Android、curl）或 ntfy 主題（手機的分享選單）。Wi-Fi 碼會顯示為「連線 Wi-Fi」卡片。只有網頁、Wi-Fi、電話、郵件和地圖連結會轉成條碼，且網域始終清楚可見。"
+      },
+      "icon": "qr-code",
+      "category": "productivity",
+      "tags": [
+        "qr",
+        "share",
+        "link",
+        "wifi",
+        "push",
+        "ntfy",
+        "phone"
+      ],
+      "size": {
+        "min": {
+          "w": 120,
+          "h": 36
+        },
+        "preferred": {
+          "w": 480,
+          "h": 240
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "core/push",
+        "share/ntfy"
+      ],
+      "options": {
+        "default": {
+          "pushName": "share",
+          "ttlMs": 1800000,
+          "maxShares": 5,
+          "rotateMs": 20000,
+          "domains": [],
+          "showPassword": false
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "pushName": {
+            "title": "Push name",
+            "description": "Set it up in Settings → Push; then POST {\"url\": …} or {\"text\": …} to /api/push/<name>. Empty: no push. The ntfy topic is in Settings → Data sources.",
+            "default": "share",
+            "x-ui": {
+              "label": {
+                "en": "Push name",
+                "es": "Nombre del push",
+                "de": "Push-Name",
+                "zh-Hans": "推送名称",
+                "zh-Hant": "推送名稱"
+              },
+              "help": {
+                "en": "Set it up in Settings → Push; then POST {\"url\": …} or {\"text\": …} to /api/push/<name>. Empty: no push. The ntfy topic is in Settings → Data sources.",
+                "es": "Se crea en Ajustes → Push; después, POST {\"url\": …} o {\"text\": …} a /api/push/<nombre>. Vacío: sin push. El tema de ntfy está en Ajustes → Fuentes de datos.",
+                "de": "Unter Einstellungen → Push anlegen; dann POST {\"url\": …} oder {\"text\": …} an /api/push/<name>. Leer: kein Push. Das ntfy-Thema steht unter Einstellungen → Datenquellen.",
+                "zh-Hans": "在“设置 → 推送”中创建；然后向 /api/push/<名称> 发送 POST {\"url\": …} 或 {\"text\": …}。留空 = 不用推送。ntfy 主题在“设置 → 数据源”中。",
+                "zh-Hant": "在「設定 → 推送」中建立；然後向 /api/push/<名稱> 傳送 POST {\"url\": …} 或 {\"text\": …}。留空 = 不用推送。ntfy 主題在「設定 → 資料來源」中。"
+              },
+              "placeholder": "share",
+              "choices": {
+                "source": "core/push",
+                "list": "names"
+              }
+            },
+            "type": "string"
+          },
+          "ttlMs": {
+            "title": "Each share lasts",
+            "description": "Unless it says otherwise (ttlMs). Then it goes away, and with nothing left the widget passes its turn. 0: until newer ones push it out.",
+            "default": 1800000,
+            "x-ui": {
+              "label": {
+                "en": "Each share lasts",
+                "es": "Cada envío dura",
+                "de": "Jede Freigabe bleibt",
+                "zh-Hans": "每条分享显示",
+                "zh-Hant": "每則分享顯示"
+              },
+              "help": {
+                "en": "Unless it says otherwise (ttlMs). Then it goes away, and with nothing left the widget passes its turn. 0: until newer ones push it out.",
+                "es": "Salvo que el envío diga otra cosa (ttlMs). Luego desaparece y, si no queda nada, el widget cede su turno. 0: hasta que lo desplacen otros más nuevos.",
+                "de": "Sofern sie nichts anderes sagt (ttlMs). Danach verschwindet sie, und ohne weitere überlässt das Widget seinen Platz. 0: bis neuere sie verdrängen.",
+                "zh-Hans": "除非分享本身另有指定（ttlMs）。之后消失；没有剩余分享时，此小组件让出轮播机会。0 = 直到被更新的分享挤掉。",
+                "zh-Hant": "除非分享本身另有指定（ttlMs）。之後消失；沒有剩餘分享時，此小工具讓出輪播機會。0 = 直到被更新的分享擠掉。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          },
+          "maxShares": {
+            "title": "Shares to cycle through",
+            "description": "The newest ones still on. 1: only the newest.",
+            "default": 5,
+            "x-ui": {
+              "label": {
+                "en": "Shares to cycle through",
+                "es": "Envíos que se alternan",
+                "de": "Freigaben im Wechsel",
+                "zh-Hans": "轮流显示的分享数",
+                "zh-Hant": "輪流顯示的分享數"
+              },
+              "help": {
+                "en": "The newest ones still on. 1: only the newest.",
+                "es": "Los más nuevos que sigan vigentes. 1: solo el más nuevo.",
+                "de": "Die neuesten, die noch gelten. 1: nur die neueste.",
+                "zh-Hans": "仍有效的最新几条。1 = 只显示最新一条。",
+                "zh-Hant": "仍有效的最新幾則。1 = 只顯示最新一則。"
+              }
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "rotateMs": {
+            "title": "Show each for",
+            "description": "A new one is shown alone for its first minute. 0: always the newest.",
+            "default": 20000,
+            "x-ui": {
+              "label": {
+                "en": "Show each for",
+                "es": "Mostrar cada uno durante",
+                "de": "Jede zeigen für",
+                "zh-Hans": "每条显示",
+                "zh-Hant": "每則顯示"
+              },
+              "help": {
+                "en": "A new one is shown alone for its first minute. 0: always the newest.",
+                "es": "Uno nuevo se muestra solo durante su primer minuto. 0: siempre el más nuevo.",
+                "de": "Eine neue wird in ihrer ersten Minute allein gezeigt. 0: immer die neueste.",
+                "zh-Hans": "新的分享在第一分钟内单独显示。0 = 始终显示最新的。",
+                "zh-Hant": "新的分享在第一分鐘內單獨顯示。0 = 始終顯示最新的。"
+              },
+              "advanced": true,
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          },
+          "domains": {
+            "title": "Only links to these domains",
+            "description": "Empty: any. example.com also allows its subdomains (docs.example.com). A web link to any other domain shows its domain, without a QR.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Only links to these domains",
+                "es": "Solo enlaces a estos dominios",
+                "de": "Nur Links zu diesen Domains",
+                "zh-Hans": "只允许这些域名的链接",
+                "zh-Hant": "只允許這些網域的連結"
+              },
+              "help": {
+                "en": "Empty: any. example.com also allows its subdomains (docs.example.com). A web link to any other domain shows its domain, without a QR.",
+                "es": "Vacío: cualquiera. example.com permite también sus subdominios (docs.example.com). Un enlace web a otro dominio muestra el dominio, sin QR.",
+                "de": "Leer: alle. example.com erlaubt auch seine Subdomains (docs.example.com). Ein Weblink zu einer anderen Domain zeigt die Domain, ohne QR.",
+                "zh-Hans": "留空 = 不限。example.com 也包括其子域名（docs.example.com）。指向其他域名的网页链接只显示域名，不生成二维码。",
+                "zh-Hant": "留空 = 不限。example.com 也包括其子網域（docs.example.com）。指向其他網域的網頁連結只顯示網域，不產生條碼。"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "example.com"
+              },
+              "type": "string"
+            },
+            "maxItems": 50
+          },
+          "showPassword": {
+            "title": "Show Wi-Fi passwords",
+            "description": "Written under the network name, for whoever can't scan. Off: only in the QR.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Show Wi-Fi passwords",
+                "es": "Mostrar las contraseñas de Wi-Fi",
+                "de": "WLAN-Passwörter zeigen",
+                "zh-Hans": "显示 Wi-Fi 密码",
+                "zh-Hant": "顯示 Wi-Fi 密碼"
+              },
+              "help": {
+                "en": "Written under the network name, for whoever can't scan. Off: only in the QR.",
+                "es": "Escrita bajo el nombre de la red, para quien no pueda escanear. Apagado: solo en el QR.",
+                "de": "Unter dem Netznamen, für alle, die nicht scannen können. Aus: nur im QR.",
+                "zh-Hans": "写在网络名称下方，方便无法扫码的人。关闭 = 只在二维码中。",
+                "zh-Hant": "寫在網路名稱下方，方便無法掃描的人。關閉 = 只在條碼中。"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      },
+      "screenshot": "docs/qr.png",
+      "animated": false,
+      "urgent": true
+    },
+    {
+      "type": "share/call",
+      "name": {
+        "en": "Next call's link",
+        "es": "Enlace de la próxima llamada",
+        "de": "Link zum nächsten Anruf",
+        "zh-Hans": "下一场通话的链接",
+        "zh-Hant": "下一場通話的連結"
+      },
+      "description": {
+        "en": "The Teams, Google Meet, Zoom or Jitsi link of your next meeting as a QR, a few minutes before it starts: join from the phone or the tablet with one scan. From the Calendar plugin, when its events carry the link; otherwise it passes its turn.",
+        "es": "El enlace de Teams, Google Meet, Zoom o Jitsi de tu próxima reunión como QR, unos minutos antes de que empiece: únete desde el móvil o la tableta con un escaneo. Del plugin Calendario, cuando sus eventos traen el enlace; si no, cede su turno.",
+        "de": "Der Teams-, Google-Meet-, Zoom- oder Jitsi-Link deines nächsten Termins als QR, ein paar Minuten vor Beginn: mit einem Scan vom Handy oder Tablet beitreten. Aus dem Kalender-Plugin, wenn seine Termine den Link enthalten; sonst überlässt es seinen Platz.",
+        "zh-Hans": "在下一场会议开始前几分钟，把它的 Teams、Google Meet、Zoom 或 Jitsi 链接显示为二维码：用手机或平板扫一下就能加入。来自日历插件（其事件包含链接时）；否则让出轮播机会。",
+        "zh-Hant": "在下一場會議開始前幾分鐘，把它的 Teams、Google Meet、Zoom 或 Jitsi 連結顯示為條碼：用手機或平板掃一下就能加入。來自行事曆外掛（其活動包含連結時）；否則讓出輪播機會。"
+      },
+      "icon": "video",
+      "category": "productivity",
+      "tags": [
+        "qr",
+        "meeting",
+        "teams",
+        "zoom",
+        "meet",
+        "jitsi",
+        "calendar"
+      ],
+      "size": {
+        "min": {
+          "w": 120,
+          "h": 36
+        },
+        "preferred": {
+          "w": 480,
+          "h": 240
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "calendar/events"
+      ],
+      "options": {
+        "default": {
+          "beforeMs": 600000,
+          "afterMs": 900000,
+          "calendars": []
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "beforeMs": {
+            "title": "Show it from",
+            "description": "Before the call starts.",
+            "default": 600000,
+            "x-ui": {
+              "label": {
+                "en": "Show it from",
+                "es": "Mostrarlo desde",
+                "de": "Zeigen ab",
+                "zh-Hans": "提前显示",
+                "zh-Hant": "提前顯示"
+              },
+              "help": {
+                "en": "Before the call starts.",
+                "es": "Antes de que empiece la llamada.",
+                "de": "Vor Beginn des Anrufs.",
+                "zh-Hans": "通话开始前多久。",
+                "zh-Hant": "通話開始前多久。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7200000
+          },
+          "afterMs": {
+            "title": "…until, after it starts",
+            "description": "For whoever joins late. 0: until it ends.",
+            "default": 900000,
+            "x-ui": {
+              "label": {
+                "en": "…until, after it starts",
+                "es": "…hasta, después de empezar",
+                "de": "…bis, nach dem Beginn",
+                "zh-Hans": "……开始后持续",
+                "zh-Hant": "……開始後持續"
+              },
+              "help": {
+                "en": "For whoever joins late. 0: until it ends.",
+                "es": "Para quien llega tarde. 0: hasta que termine.",
+                "de": "Für alle, die später dazukommen. 0: bis zum Ende.",
+                "zh-Hans": "方便迟到的人加入。0 = 直到结束。",
+                "zh-Hant": "方便遲到的人加入。0 = 直到結束。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          },
+          "calendars": {
+            "title": "Calendars",
+            "description": "Empty: all. Names with * and !: Work, !Holidays.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Calendars",
+                "es": "Calendarios",
+                "de": "Kalender",
+                "zh-Hans": "日历",
+                "zh-Hant": "行事曆"
+              },
+              "help": {
+                "en": "Empty: all. Names with * and !: Work, !Holidays.",
+                "es": "Vacío: todos. Nombres con * y !: Trabajo, !Festivos.",
+                "de": "Leer: alle. Namen mit * und !: Arbeit, !Feiertage.",
+                "zh-Hans": "留空 = 全部。可用 * 和 !：Work, !Holidays。",
+                "zh-Hant": "留空 = 全部。可用 * 和 !：Work, !Holidays。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "calendar/events",
+                "list": "calendars"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "calendar/events",
+                  "list": "calendars"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          }
+        }
+      },
+      "screenshot": "docs/call.png",
+      "animated": false,
+      "urgent": true
+    }
+  ],
+  "sources": [
+    {
+      "type": "share/ntfy",
+      "name": {
+        "en": "Shares from ntfy",
+        "es": "Compartidos por ntfy",
+        "de": "Geteiltes über ntfy",
+        "zh-Hans": "来自 ntfy 的分享",
+        "zh-Hant": "來自 ntfy 的分享"
+      },
+      "description": {
+        "en": "Links and texts sent to an ntfy topic, for instance from your phone's share menu with the ntfy app. Live; the last few kept in RAM, never on disk.",
+        "es": "Los enlaces y textos enviados a un tema de ntfy, por ejemplo desde el menú Compartir del móvil con la app de ntfy. En directo; los últimos se guardan en RAM, nunca en disco.",
+        "de": "Links und Texte, die an ein ntfy-Thema gesendet werden, etwa über das Teilen-Menü deines Handys mit der ntfy-App. Live; die letzten im RAM, nie auf der Platte.",
+        "zh-Hans": "发送到 ntfy 主题的链接和文字，例如在手机上通过 ntfy 应用的分享菜单发送。实时接收；最近几条保存在内存中，从不写入磁盘。",
+        "zh-Hant": "傳送到 ntfy 主題的連結和文字，例如在手機上透過 ntfy 應用程式的分享選單傳送。即時接收；最近幾則保存在記憶體中，從不寫入磁碟。"
+      },
+      "polled": false,
+      "options": {
+        "default": {
+          "url": "https://ntfy.sh",
+          "topics": [],
+          "token": "",
+          "sinceMs": 3600000
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "url": {
+            "title": "ntfy server",
+            "description": "https://ntfy.sh or your own (https://ntfy.example.com).",
+            "default": "https://ntfy.sh",
+            "x-ui": {
+              "label": {
+                "en": "ntfy server",
+                "es": "Servidor ntfy",
+                "de": "ntfy-Server",
+                "zh-Hans": "ntfy 服务器",
+                "zh-Hant": "ntfy 伺服器"
+              },
+              "help": {
+                "en": "https://ntfy.sh or your own (https://ntfy.example.com).",
+                "es": "https://ntfy.sh o el tuyo (https://ntfy.example.com).",
+                "de": "https://ntfy.sh oder dein eigener (https://ntfy.example.com).",
+                "zh-Hans": "https://ntfy.sh 或你自建的服务器（https://ntfy.example.com）。",
+                "zh-Hant": "https://ntfy.sh 或你自架的伺服器（https://ntfy.example.com）。"
+              },
+              "placeholder": "https://ntfy.sh",
+              "format": "url"
+            },
+            "x-risk": "network",
+            "type": "string"
+          },
+          "topics": {
+            "title": "Topics",
+            "description": "The topic your phone shares to with the ntfy app. On ntfy.sh anyone who knows a topic can send to it: pick a name hard to guess, or protect it with a token. Empty: no ntfy.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Topics",
+                "es": "Temas",
+                "de": "Themen",
+                "zh-Hans": "主题",
+                "zh-Hant": "主題"
+              },
+              "help": {
+                "en": "The topic your phone shares to with the ntfy app. On ntfy.sh anyone who knows a topic can send to it: pick a name hard to guess, or protect it with a token. Empty: no ntfy.",
+                "es": "El tema al que compartes desde el móvil con la app de ntfy. En ntfy.sh cualquiera que sepa el nombre de un tema puede enviar a él: elige un nombre difícil de adivinar, o protégelo con un token. Vacío: sin ntfy.",
+                "de": "Das Thema, an das du vom Handy mit der ntfy-App teilst. Auf ntfy.sh kann jeder an ein Thema senden, der seinen Namen kennt: wähle einen schwer zu erratenden Namen oder schütze es mit einem Token. Leer: kein ntfy.",
+                "zh-Hans": "手机通过 ntfy 应用分享到的主题。在 ntfy.sh 上，知道主题名的人都能向它发送：请取难以猜到的名称，或用令牌保护。留空 = 不用 ntfy。",
+                "zh-Hant": "手機透過 ntfy 應用程式分享到的主題。在 ntfy.sh 上，知道主題名稱的人都能向它傳送：請取難以猜到的名稱，或用權杖保護。留空 = 不用 ntfy。"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "share-to-panel-k3x9"
+              },
+              "type": "string"
+            },
+            "maxItems": 5
+          },
+          "token": {
+            "title": "Access token",
+            "description": "An ntfy access token (tk_…), for a protected topic. Secret: leave it empty (or a placeholder such as \"<token>\"). Kiosko keeps the value it already has, or asks for it in the editor.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Access token",
+                "es": "Token de acceso",
+                "de": "Zugriffstoken",
+                "zh-Hans": "访问令牌",
+                "zh-Hant": "存取權杖"
+              },
+              "help": {
+                "en": "An ntfy access token (tk_…), for a protected topic.",
+                "es": "Un token de acceso de ntfy (tk_…), para un tema protegido.",
+                "de": "Ein ntfy-Zugriffstoken (tk_…) für ein geschütztes Thema.",
+                "zh-Hans": "ntfy 访问令牌（tk_…），用于受保护的主题。",
+                "zh-Hant": "ntfy 存取權杖（tk_…），用於受保護的主題。"
+              },
+              "secret": true
+            },
+            "x-secret": true,
+            "type": "string"
+          },
+          "sinceMs": {
+            "title": "On start, fetch the last",
+            "description": "How far back to ask ntfy the first time. After that it resumes from the last message it saw. 0: only new ones.",
+            "default": 3600000,
+            "x-ui": {
+              "label": {
+                "en": "On start, fetch the last",
+                "es": "Al empezar, traer los de las últimas",
+                "de": "Beim Start die letzten holen",
+                "zh-Hans": "启动时获取最近",
+                "zh-Hant": "啟動時取得最近"
+              },
+              "help": {
+                "en": "How far back to ask ntfy the first time. After that it resumes from the last message it saw. 0: only new ones.",
+                "es": "Hasta cuándo preguntar a ntfy la primera vez. Después sigue desde el último mensaje que vio. 0: solo los nuevos.",
+                "de": "Wie weit ntfy beim ersten Mal zurück gefragt wird. Danach geht es ab der letzten gesehenen Nachricht weiter. 0: nur neue.",
+                "zh-Hans": "首次连接时向 ntfy 获取多久之前的消息。之后从看到的最后一条继续。0 = 只要新的。",
+                "zh-Hant": "首次連線時向 ntfy 取得多久之前的訊息。之後從看到的最後一則繼續。0 = 只要新的。"
+              },
+              "advanced": true,
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  ],
+  "interludes": [],
+  "templates": [
+    {
+      "id": "share",
+      "name": {
+        "en": "Share to the panel",
+        "es": "Pásalo al panel",
+        "de": "Aufs Panel teilen",
+        "zh-Hans": "分享到面板",
+        "zh-Hant": "分享到面板"
+      },
+      "icon": "qr-code",
+      "widgets": [
+        "share/qr",
+        "share/call"
+      ],
+      "layouts": [
+        "wide"
+      ]
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/kiosko-lcd/kiosko-plugin-share/issues",
+    "docs": "https://github.com/kiosko-lcd/kiosko-plugin-share#readme"
+  },
+  "resources": {
+    "memoryMb": 10,
+    "cpu": "low"
+  }
+}

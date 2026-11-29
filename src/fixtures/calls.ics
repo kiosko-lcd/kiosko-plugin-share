@@ -1,0 +1,64 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:Microsoft Exchange Server 2010
+X-WR-CALNAME:Work
+BEGIN:VTIMEZONE
+TZID:Romance Standard Time
+BEGIN:STANDARD
+DTSTART:16010101T030000
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:040000008200E00074C5B7101A82E008
+SUMMARY:Weekly planning
+DTSTART:20261130T090000Z
+DTEND:20261130T093000Z
+LOCATION:Microsoft Teams Meeting
+DESCRIPTION:________________________________________________________________________________\n
+ Microsoft Teams meeting\nJoin on your computer\, mobile app or room device\nC
+ lick here to join the meeting<https://teams.microsoft.com/l/meetup-join/19%3am
+ eeting_NjA2YTk0ZDMtYjE2Ni00OTJiLWI4ZTUtMDI3%40thread.v2/0?context=%7b%22Tid%22%3
+ a%2272f988bf%22%7d>\nMeeting ID: 312 845 117 302\nPasscode: 7Lx9Ab\n
+X-MICROSOFT-SKYPETEAMSMEETINGURL:https://teams.microsoft.com/l/meetup-join/19%3a
+ meeting_NjA2YTk0ZDMtYjE2Ni00OTJiLWI4ZTUtMDI3%40thread.v2/0?context=%7b%22Tid%22
+ %3a%2272f988bf%22%7d
+END:VEVENT
+BEGIN:VEVENT
+UID:7kukuqrfedl4gbbhkn0q1bc5jt@google.com
+SUMMARY:Design review
+DTSTART:20261130T110000Z
+DTEND:20261130T120000Z
+DESCRIPTION:-::~:~::~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~::~:~::-\nJoin with Google Meet: https://meet.google.com/abc-defg-hij\nOr dial: (ES) +34 91 123 45 67 PIN: 123456789#\n
+X-GOOGLE-CONFERENCE:https://meet.google.com/abc-defg-hij
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:This is an event reminder https://example.com/not-a-call
+TRIGGER:-P0DT0H10M0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:zoom-1@example.com
+SUMMARY:Customer call
+DTSTART;TZID=Romance Standard Time:20261130T150000
+DTEND;TZID=Romance Standard Time:20261130T153000
+LOCATION:https://us02web.zoom.us/j/81234567890?pwd=aBcDeFgHiJkLmNoPqRsTuV.1
+DESCRIPTION:Mario is inviting you to a scheduled Zoom meeting.\n\nJoin Zoom Meeting\nhttps://us02web.zoom.us/j/81234567890?pwd=aBcDeFgHiJkLmNoPqRsTuV.1\n\nMeeting ID: 812 3456 7890
+END:VEVENT
+BEGIN:VEVENT
+UID:jitsi-1@example.com
+SUMMARY:Board games night
+DTSTART:20261130T190000Z
+DTEND:20261130T210000Z
+DESCRIPTION:Bring snacks. Link (see https://jitsi.org for help): https://meet.jit.si/KioskoBoardGamesNight\, opens in the browser.
+END:VEVENT
+BEGIN:VEVENT
+UID:plain-1@example.com
+SUMMARY:Dentist
+DTSTART:20261130T170000Z
+DTEND:20261130T173000Z
+LOCATION:Calle Mayor 5\, Madrid
+DESCRIPTION:Bring the card. https://clinic.example.com/appointments
+END:VEVENT
+END:VCALENDAR

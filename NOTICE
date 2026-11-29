@@ -1,0 +1,35 @@
+kiosko-plugin-share
+Copyright (c) 2026 Loksly. MIT License (see LICENSE).
+
+This package includes third-party software:
+
+QR Code generator library (TypeScript), by Project Nayuki
+https://www.nayuki.io/page/qr-code-generator-library
+https://github.com/nayuki/QR-Code-generator
+Used as Kiosko vendors it (packages/web/src/vendor/qrcodegen.ts in
+https://github.com/kiosko-lcd/kiosko), compiled to JavaScript:
+src/vendor/qrcodegen.js, and bundled into dist/index.js (its notice is also
+in dist/index.js.LEGAL.txt).
+
+Copyright (c) Project Nayuki. (MIT License)
+https://www.nayuki.io/page/qr-code-generator-library
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+- The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+- The Software is provided "as is", without warranty of any kind, express or
+  implied, including but not limited to the warranties of merchantability,
+  fitness for a particular purpose and noninfringement. In no event shall the
+  authors or copyright holders be liable for any claim, damages or other
+  liability, whether in an action of contract, tort or otherwise, arising from,
+  out of or in connection with the Software or the use or other dealings in the
+  Software.
+
+Tests only (not distributed): jsQR (https://github.com/cozmo/jsQR),
+Apache License 2.0, a devDependency used to read
+the QR codes back in the tests.
