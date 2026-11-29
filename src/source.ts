@@ -13,7 +13,7 @@ import { L } from './i18n.ts';
 import { baseUrl, hostOf, runNtfy, validTopics, type ConnDeps, type ConnState, type NtfyEvent } from './ntfy.ts';
 import type { Share } from './shares.ts';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 export const AGENT = `kiosko-plugin-share/${VERSION}`;
 export const NTFY_SOURCE = 'share/ntfy';
 /** Shares kept by the source (the widgets show the newest few of them). */
@@ -208,7 +208,7 @@ export function startWatch(ctx: SourceContext<NtfySourceOptions>, emit: (d: Ntfy
 
 export const ntfySource = defineSource<typeof ntfyOptions, NtfyData>({
   id: 'ntfy',
-  name: L('Shares from ntfy', 'Compartidos por ntfy', 'Geteiltes über ntfy', '来自 ntfy 的分享', '來自 ntfy 的分享'),
+  name: L('Shares from ntfy', 'Compartidos por ntfy', 'Über ntfy geschickt', '来自 ntfy 的分享', '來自 ntfy 的分享'),
   description: L(
     'Links and texts sent to an ntfy topic, for instance from your phone\'s share menu with the ntfy app. Live; the last few kept in RAM, never on disk.',
     'Los enlaces y textos enviados a un tema de ntfy, por ejemplo desde el menú Compartir del móvil con la app de ntfy. En directo; los últimos se guardan en RAM, nunca en disco.',
@@ -218,5 +218,5 @@ export const ntfySource = defineSource<typeof ntfyOptions, NtfyData>({
   ),
   options: ntfyOptions,
   watch: (ctx, emit) => startWatch(ctx, emit),
-  demo: ({ now }) => demoNtfy(now),
+  demo: ({ now, locale }) => demoNtfy(now, locale),
 });

@@ -3,19 +3,19 @@
   "id": "share",
   "package": "kiosko-plugin-share",
   "name": {
-    "en": "Pásalo al panel (share to the panel)",
+    "en": "Share to panel",
     "es": "Pásalo al panel",
-    "de": "Pásalo al panel (aufs Panel teilen)",
-    "zh-Hans": "Pásalo al panel（分享到面板）",
-    "zh-Hant": "Pásalo al panel（分享到面板）"
+    "de": "Ans Panel schicken",
+    "zh-Hans": "发送到副屏",
+    "zh-Hant": "傳到面板"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": {
     "en": "Send a link or a short text from your phone or computer, and the panel shows it big with a QR code another device can scan from across the room. By push (an iOS Shortcut, Android, curl), an ntfy topic (the phone's share menu) or your calendar (the next call's Teams, Meet, Zoom or Jitsi link). Wi-Fi codes become a «join the Wi-Fi» card.",
     "es": "Envía un enlace o un texto corto desde el móvil o el ordenador y el panel lo muestra en grande con un código QR que otro dispositivo puede escanear desde el otro lado de la sala. Por push (un atajo de iOS, Android, curl), un tema de ntfy (el menú Compartir del móvil) o tu calendario (el enlace de Teams, Meet, Zoom o Jitsi de la próxima llamada). Los códigos de Wi-Fi salen como una tarjeta «Conéctate a la Wi-Fi».",
     "de": "Sende einen Link oder einen kurzen Text vom Handy oder Computer, und das Panel zeigt ihn groß mit einem QR-Code, den ein anderes Gerät quer durch den Raum scannt. Per Push (iOS-Kurzbefehl, Android, curl), über ein ntfy-Thema (das Teilen-Menü des Handys) oder aus dem Kalender (der Teams-, Meet-, Zoom- oder Jitsi-Link des nächsten Anrufs). WLAN-Codes werden zur Karte «Mit dem WLAN verbinden».",
-    "zh-Hans": "从手机或电脑发送一个链接或一段短文字，面板就会大字显示，并附上二维码，另一台设备隔着房间也能扫描。可通过推送（iOS 快捷指令、Android、curl）、ntfy 主题（手机的分享菜单）或日历（下一场通话的 Teams、Meet、Zoom 或 Jitsi 链接）。Wi-Fi 码会显示为“连接 Wi-Fi”卡片。",
-    "zh-Hant": "從手機或電腦傳送一個連結或一段短文字，面板就會大字顯示，並附上條碼，另一台裝置隔著房間也能掃描。可透過推送（iOS 捷徑、Android、curl）、ntfy 主題（手機的分享選單）或行事曆（下一場通話的 Teams、Meet、Zoom 或 Jitsi 連結）。Wi-Fi 碼會顯示為「連線 Wi-Fi」卡片。"
+    "zh-Hans": "从手机或电脑发送一个链接或一段短文字，副屏就会大字显示，并附上二维码，另一台设备隔着房间也能扫描。可通过推送（iOS 快捷指令、Android、curl）、ntfy 主题（手机的分享菜单）或日历（下一场通话的 Teams、Meet、Zoom 或 Jitsi 链接）。Wi-Fi 码会显示为“连接 Wi-Fi”卡片。",
+    "zh-Hant": "從手機或電腦傳送一個連結或一段短文字，面板就會大字顯示，並附上 QR 碼，另一台裝置隔著房間也能掃描。可透過推送（iOS 捷徑、Android、curl）、ntfy 主題（手機的分享選單）或行事曆（下一場通話的 Teams、Meet、Zoom 或 Jitsi 連結）。Wi-Fi 碼會顯示為「連線 Wi-Fi」卡片。"
   },
   "author": "Loksly",
   "license": "MIT",
@@ -88,18 +88,18 @@
     {
       "type": "share/qr",
       "name": {
-        "en": "Pásalo al panel (share a link)",
+        "en": "Share to panel",
         "es": "Pásalo al panel",
-        "de": "Pásalo al panel (Link teilen)",
-        "zh-Hans": "Pásalo al panel（分享链接）",
-        "zh-Hant": "Pásalo al panel（分享連結）"
+        "de": "Ans Panel schicken",
+        "zh-Hans": "发送到副屏",
+        "zh-Hant": "傳到面板"
       },
       "description": {
         "en": "Send a link or a short text from your phone or computer, and the panel shows it big with a QR code another device can scan from across the room: by push (an iOS Shortcut, Android, curl) or an ntfy topic (the phone's share menu). Wi-Fi codes become a «join the Wi-Fi» card. Only web, Wi-Fi, phone, e-mail and map links become a QR, and the domain is always in sight.",
         "es": "Envía un enlace o un texto corto desde el móvil o el ordenador y el panel lo muestra en grande con un código QR que otro dispositivo puede escanear desde el otro lado de la sala: por push (un atajo de iOS, Android, curl) o un tema de ntfy (el menú Compartir del móvil). Los códigos de Wi-Fi salen como una tarjeta «Conéctate a la Wi-Fi». Solo los enlaces web, de Wi-Fi, teléfono, correo y mapas se convierten en QR, y el dominio siempre está a la vista.",
-        "de": "Sende einen Link oder einen kurzen Text vom Handy oder Computer, und das Panel zeigt ihn groß mit einem QR-Code, den ein anderes Gerät quer durch den Raum scannt: per Push (iOS-Kurzbefehl, Android, curl) oder über ein ntfy-Thema (das Teilen-Menü des Handys). WLAN-Codes werden zur Karte «Mit dem WLAN verbinden». Nur Web-, WLAN-, Telefon-, E-Mail- und Kartenlinks werden zum QR, und die Domain ist immer zu sehen.",
-        "zh-Hans": "从手机或电脑发送一个链接或一段短文字，面板就会大字显示，并附上二维码，另一台设备隔着房间也能扫描：通过推送（iOS 快捷指令、Android、curl）或 ntfy 主题（手机的分享菜单）。Wi-Fi 码会显示为“连接 Wi-Fi”卡片。只有网页、Wi-Fi、电话、邮件和地图链接会转成二维码，且域名始终清楚可见。",
-        "zh-Hant": "從手機或電腦傳送一個連結或一段短文字，面板就會大字顯示，並附上條碼，另一台裝置隔著房間也能掃描：透過推送（iOS 捷徑、Android、curl）或 ntfy 主題（手機的分享選單）。Wi-Fi 碼會顯示為「連線 Wi-Fi」卡片。只有網頁、Wi-Fi、電話、郵件和地圖連結會轉成條碼，且網域始終清楚可見。"
+        "de": "Sende einen Link oder einen kurzen Text vom Handy oder Computer, und das Panel zeigt ihn groß mit einem QR-Code, den ein anderes Gerät quer durch den Raum scannt: per Push (iOS-Kurzbefehl, Android, curl) oder über ein ntfy-Thema (das Teilen-Menü des Handys). WLAN-Codes werden zur Karte «Mit dem WLAN verbinden». Nur Web-, WLAN-, Telefon-, E-Mail- und Kartenlinks werden zum QR-Code, und die Domain ist immer zu sehen.",
+        "zh-Hans": "从手机或电脑发送一个链接或一段短文字，副屏就会大字显示，并附上二维码，另一台设备隔着房间也能扫描：通过推送（iOS 快捷指令、Android、curl）或 ntfy 主题（手机的分享菜单）。Wi-Fi 码会显示为“连接 Wi-Fi”卡片。只有网页、Wi-Fi、电话、邮件和地图链接会转成二维码，且域名始终清楚可见。",
+        "zh-Hant": "從手機或電腦傳送一個連結或一段短文字，面板就會大字顯示，並附上 QR 碼，另一台裝置隔著房間也能掃描：透過推送（iOS 捷徑、Android、curl）或 ntfy 主題（手機的分享選單）。Wi-Fi 碼會顯示為「連線 Wi-Fi」卡片。只有網頁、Wi-Fi、電話、郵件和地圖連結會轉成 QR 碼，且網域始終清楚可見。"
       },
       "icon": "qr-code",
       "category": "productivity",
@@ -174,14 +174,14 @@
               "label": {
                 "en": "Each share lasts",
                 "es": "Cada envío dura",
-                "de": "Jede Freigabe bleibt",
+                "de": "Jeder Eintrag bleibt",
                 "zh-Hans": "每条分享显示",
                 "zh-Hant": "每則分享顯示"
               },
               "help": {
                 "en": "Unless it says otherwise (ttlMs). Then it goes away, and with nothing left the widget passes its turn. 0: until newer ones push it out.",
                 "es": "Salvo que el envío diga otra cosa (ttlMs). Luego desaparece y, si no queda nada, el widget cede su turno. 0: hasta que lo desplacen otros más nuevos.",
-                "de": "Sofern sie nichts anderes sagt (ttlMs). Danach verschwindet sie, und ohne weitere überlässt das Widget seinen Platz. 0: bis neuere sie verdrängen.",
+                "de": "Sofern er nichts anderes sagt (ttlMs). Danach verschwindet er, und ohne weitere überlässt das Widget seinen Platz. 0: bis neuere ihn verdrängen.",
                 "zh-Hans": "除非分享本身另有指定（ttlMs）。之后消失；没有剩余分享时，此小组件让出轮播机会。0 = 直到被更新的分享挤掉。",
                 "zh-Hant": "除非分享本身另有指定（ttlMs）。之後消失；沒有剩餘分享時，此小工具讓出輪播機會。0 = 直到被更新的分享擠掉。"
               },
@@ -198,14 +198,14 @@
               "label": {
                 "en": "Shares to cycle through",
                 "es": "Envíos que se alternan",
-                "de": "Freigaben im Wechsel",
+                "de": "Einträge im Wechsel",
                 "zh-Hans": "轮流显示的分享数",
                 "zh-Hant": "輪流顯示的分享數"
               },
               "help": {
                 "en": "The newest ones still on. 1: only the newest.",
                 "es": "Los más nuevos que sigan vigentes. 1: solo el más nuevo.",
-                "de": "Die neuesten, die noch gelten. 1: nur die neueste.",
+                "de": "Die neuesten, die noch gelten. 1: nur der neueste.",
                 "zh-Hans": "仍有效的最新几条。1 = 只显示最新一条。",
                 "zh-Hant": "仍有效的最新幾則。1 = 只顯示最新一則。"
               }
@@ -222,14 +222,14 @@
               "label": {
                 "en": "Show each for",
                 "es": "Mostrar cada uno durante",
-                "de": "Jede zeigen für",
+                "de": "Jeden Eintrag zeigen für",
                 "zh-Hans": "每条显示",
                 "zh-Hant": "每則顯示"
               },
               "help": {
                 "en": "A new one is shown alone for its first minute. 0: always the newest.",
                 "es": "Uno nuevo se muestra solo durante su primer minuto. 0: siempre el más nuevo.",
-                "de": "Eine neue wird in ihrer ersten Minute allein gezeigt. 0: immer die neueste.",
+                "de": "Ein neuer wird in seiner ersten Minute allein gezeigt. 0: immer der neueste.",
                 "zh-Hans": "新的分享在第一分钟内单独显示。0 = 始终显示最新的。",
                 "zh-Hant": "新的分享在第一分鐘內單獨顯示。0 = 始終顯示最新的。"
               },
@@ -254,9 +254,9 @@
               "help": {
                 "en": "Empty: any. example.com also allows its subdomains (docs.example.com). A web link to any other domain shows its domain, without a QR.",
                 "es": "Vacío: cualquiera. example.com permite también sus subdominios (docs.example.com). Un enlace web a otro dominio muestra el dominio, sin QR.",
-                "de": "Leer: alle. example.com erlaubt auch seine Subdomains (docs.example.com). Ein Weblink zu einer anderen Domain zeigt die Domain, ohne QR.",
+                "de": "Leer: alle. example.com erlaubt auch seine Subdomains (docs.example.com). Ein Weblink zu einer anderen Domain zeigt die Domain, ohne QR-Code.",
                 "zh-Hans": "留空 = 不限。example.com 也包括其子域名（docs.example.com）。指向其他域名的网页链接只显示域名，不生成二维码。",
-                "zh-Hant": "留空 = 不限。example.com 也包括其子網域（docs.example.com）。指向其他網域的網頁連結只顯示網域，不產生條碼。"
+                "zh-Hant": "留空 = 不限。example.com 也包括其子網域（docs.example.com）。指向其他網域的網頁連結只顯示網域，不產生 QR 碼。"
               }
             },
             "type": "array",
@@ -284,9 +284,9 @@
               "help": {
                 "en": "Written under the network name, for whoever can't scan. Off: only in the QR.",
                 "es": "Escrita bajo el nombre de la red, para quien no pueda escanear. Apagado: solo en el QR.",
-                "de": "Unter dem Netznamen, für alle, die nicht scannen können. Aus: nur im QR.",
+                "de": "Unter dem Netznamen, für alle, die nicht scannen können. Aus: nur im QR-Code.",
                 "zh-Hans": "写在网络名称下方，方便无法扫码的人。关闭 = 只在二维码中。",
-                "zh-Hant": "寫在網路名稱下方，方便無法掃描的人。關閉 = 只在條碼中。"
+                "zh-Hant": "寫在網路名稱下方，方便無法掃描的人。關閉 = 只在 QR 碼中。"
               }
             },
             "type": "boolean"
@@ -295,7 +295,44 @@
       },
       "screenshot": "docs/qr.png",
       "animated": false,
-      "urgent": true
+      "urgent": true,
+      "screenshots": [
+        {
+          "file": "docs/qr.png",
+          "theme": "midnight",
+          "lang": "en",
+          "w": 504,
+          "h": 264
+        },
+        {
+          "file": "docs/qr-es.png",
+          "theme": "midnight",
+          "lang": "es",
+          "w": 504,
+          "h": 264
+        },
+        {
+          "file": "docs/qr-de.png",
+          "theme": "midnight",
+          "lang": "de",
+          "w": 504,
+          "h": 264
+        },
+        {
+          "file": "docs/qr-zh-Hant.png",
+          "theme": "midnight",
+          "lang": "zh-Hant",
+          "w": 504,
+          "h": 264
+        },
+        {
+          "file": "docs/qr-zh-Hans.png",
+          "theme": "midnight",
+          "lang": "zh-Hans",
+          "w": 504,
+          "h": 264
+        }
+      ]
     },
     {
       "type": "share/call",
@@ -309,9 +346,9 @@
       "description": {
         "en": "The Teams, Google Meet, Zoom or Jitsi link of your next meeting as a QR, a few minutes before it starts: join from the phone or the tablet with one scan. From the Calendar plugin, when its events carry the link; otherwise it passes its turn.",
         "es": "El enlace de Teams, Google Meet, Zoom o Jitsi de tu próxima reunión como QR, unos minutos antes de que empiece: únete desde el móvil o la tableta con un escaneo. Del plugin Calendario, cuando sus eventos traen el enlace; si no, cede su turno.",
-        "de": "Der Teams-, Google-Meet-, Zoom- oder Jitsi-Link deines nächsten Termins als QR, ein paar Minuten vor Beginn: mit einem Scan vom Handy oder Tablet beitreten. Aus dem Kalender-Plugin, wenn seine Termine den Link enthalten; sonst überlässt es seinen Platz.",
+        "de": "Der Teams-, Google-Meet-, Zoom- oder Jitsi-Link deines nächsten Termins als QR-Code, ein paar Minuten vor Beginn: mit einem Scan vom Handy oder Tablet beitreten. Aus dem Kalender-Plugin, wenn seine Termine den Link enthalten; sonst überlässt es seinen Platz.",
         "zh-Hans": "在下一场会议开始前几分钟，把它的 Teams、Google Meet、Zoom 或 Jitsi 链接显示为二维码：用手机或平板扫一下就能加入。来自日历插件（其事件包含链接时）；否则让出轮播机会。",
-        "zh-Hant": "在下一場會議開始前幾分鐘，把它的 Teams、Google Meet、Zoom 或 Jitsi 連結顯示為條碼：用手機或平板掃一下就能加入。來自行事曆外掛（其活動包含連結時）；否則讓出輪播機會。"
+        "zh-Hant": "在下一場會議開始前幾分鐘，把它的 Teams、Google Meet、Zoom 或 Jitsi 連結顯示為 QR 碼：用手機或平板掃一下就能加入。來自行事曆外掛（其活動包含連結時）；否則讓出輪播機會。"
       },
       "icon": "video",
       "category": "productivity",
@@ -439,7 +476,44 @@
       },
       "screenshot": "docs/call.png",
       "animated": false,
-      "urgent": true
+      "urgent": true,
+      "screenshots": [
+        {
+          "file": "docs/call.png",
+          "theme": "midnight",
+          "lang": "en",
+          "w": 504,
+          "h": 264
+        },
+        {
+          "file": "docs/call-es.png",
+          "theme": "midnight",
+          "lang": "es",
+          "w": 504,
+          "h": 264
+        },
+        {
+          "file": "docs/call-de.png",
+          "theme": "midnight",
+          "lang": "de",
+          "w": 504,
+          "h": 264
+        },
+        {
+          "file": "docs/call-zh-Hant.png",
+          "theme": "midnight",
+          "lang": "zh-Hant",
+          "w": 504,
+          "h": 264
+        },
+        {
+          "file": "docs/call-zh-Hans.png",
+          "theme": "midnight",
+          "lang": "zh-Hans",
+          "w": 504,
+          "h": 264
+        }
+      ]
     }
   ],
   "sources": [
@@ -448,7 +522,7 @@
       "name": {
         "en": "Shares from ntfy",
         "es": "Compartidos por ntfy",
-        "de": "Geteiltes über ntfy",
+        "de": "Über ntfy geschickt",
         "zh-Hans": "来自 ntfy 的分享",
         "zh-Hant": "來自 ntfy 的分享"
       },
@@ -583,11 +657,11 @@
     {
       "id": "share",
       "name": {
-        "en": "Share to the panel",
+        "en": "Share to panel",
         "es": "Pásalo al panel",
-        "de": "Aufs Panel teilen",
-        "zh-Hans": "分享到面板",
-        "zh-Hant": "分享到面板"
+        "de": "Ans Panel schicken",
+        "zh-Hans": "发送到副屏",
+        "zh-Hant": "傳到面板"
       },
       "icon": "qr-code",
       "widgets": [

@@ -64,7 +64,7 @@ export function viewOf(ctx: Ctx, share: Share, cls: Classified, o: ViewOptions):
     const w = cls.wifi;
     const detail = w.security === 'nopass'
       ? tr(ctx, T.OPEN_NETWORK)
-      : o.showPassword && w.password ? `${tr(ctx, T.PASSWORD)}: ${w.password}` : tr(ctx, T.PASSWORD_IN_CODE);
+      : o.showPassword && w.password ? tr(ctx, T.PASSWORD, { p: w.password }) : tr(ctx, T.PASSWORD_IN_CODE);
     return withTitle({
       kicker: { text: tr(ctx, T.WIFI) + (w.hidden ? ` · ${tr(ctx, T.HIDDEN_NETWORK)}` : ''), tone: 'accent' },
       main: { text: w.ssid, wrap: false },
