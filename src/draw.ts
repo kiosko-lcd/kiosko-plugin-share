@@ -150,8 +150,8 @@ const DROP_ORDER: Block['key'][] = ['footer', 'detail', 'kicker', 'title'];
 /** Paints a view's words in `box`: as big as they fit, centred in height, dropping the least important when they don't. */
 export function drawWords(g: Graphics, ctx: Ctx, area: Box, view: View): void {
   const { theme, kit } = ctx;
-  // A little in from the sides: some glyphs (a big «j») reach left of where they start.
-  const box = { x: area.x + 3, y: area.y, w: Math.max(1, area.w - 4), h: area.h };
+  // A pixel in from the sides, for antialiasing; the glyphs' own overhangs are measured below.
+  const box = { x: area.x + 1, y: area.y, w: Math.max(1, area.w - 2), h: area.h };
   const c = theme.colors;
   const tone = (t: Tone) => (t === 'accent' ? c.accent : t === 'warn' ? c.warn : t === 'ink' ? c.ink : c.inkDim);
   const all: Block[] = [];
@@ -167,6 +167,21 @@ export function drawWords(g: Graphics, ctx: Ctx, area: Box, view: View): void {
   const fontOf = (b: Block, size: number) => ({ size, family: b.family, ...(b.smallCaps && size >= 14 ? { smallCaps: true, tracking: 1 } : {}) });
   // The longest word of a wrapped text must fit a line whole (not for Chinese: no spaces to wrap at).
   const longest = (text: string) => (kit.hasCjk(text) ? '' : text.split(/\s+/).reduce((a, w) => (w.length > a.length ? w : a), ''));
+  // Where a block's glyphs really reach, in this font (a serif «j» left of its origin, an
+  // italic's last letter right of its advance, accents above the size): fonts differ between
+  // systems, so it is measured rather than assumed.
+  const inkOf = (b: Block, size: number) => inkExtent(g, b.text, size, b.family);
+  const lineOf = (size: number, ink: Ink) => {
+    const base = Math.max(size * 0.92, ink.ascent + 1);
+    return { base, h: Math.max(size * LH, base + ink.descent + 1) };
+  };
+  // The largest size, up to `size`, at which `text` fits `width` whole: fitSize's answer, checked
+  // with the same measure the wrapping and the truncation use (it can be a pixel off).
+  const fitInto = (b: Block, text: string, size: number, width: number) => {
+    let s = Math.max(MIN_PX, Math.min(size, kit.fitSize(g, text, width, fontOf(b, size), MIN_PX)));
+    while (s > MIN_PX && kit.measureTracked(g, text, fontOf(b, s)) > width) s--;
+    return s;
+  };
   // The lines of each block at scale `s`, and the height they take.
   const lay = (blocks: Block[], s: number) => {
     let h = 0;
@@ -176,14 +191,22 @@ export function drawWords(g: Graphics, ctx: Ctx, area: Box, view: View): void {
       let size = sizeOf(b, s);
       // Nothing outgrows the main line, even when it had to shrink (a long domain in a narrow column).
       if (b.key !== 'main' && Number.isFinite(mainSize)) size = Math.max(MIN_PX, Math.min(size, Math.round(mainSize * Math.min(1, b.k * 1.25))));
-      if (b.fit || b.key === 'kicker') size = Math.max(MIN_PX, Math.min(size, kit.fitSize(g, b.text, box.w, fontOf(b, size), MIN_PX)));
+      let ink = inkOf(b, size);
+      const widthAt = (k: Ink) => Math.max(1, box.w - k.left - k.right);
+      if (b.fit || b.key === 'kicker') size = fitInto(b, b.text, size, widthAt(ink));
       else if (b.maxLines > 1) {
         const word = longest(b.text);
-        if (word) size = Math.max(MIN_PX, Math.min(size, kit.fitSize(g, word, box.w, fontOf(b, size), MIN_PX)));
+        if (word) size = fitInto(b, word, size, widthAt(ink));
       }
-      const lines = kit.wrapLines(g, b.text, box.w, b.maxLines, fontOf(b, size));
-      h += lines.length * size * LH;
-      return { b, size, lines };
+      ink = inkOf(b, size);
+      let width = widthAt(ink);
+      // The overhangs change with the size: a line fitted at one size must still fit at the size it got.
+      if (b.fit || b.key === 'kicker')
+        while (size > MIN_PX && kit.measureTracked(g, b.text, fontOf(b, size)) > width) (size--, (ink = inkOf(b, size)), (width = widthAt(ink)));
+      const lines = kit.wrapLines(g, b.text, width, b.maxLines, fontOf(b, size));
+      const line = lineOf(size, ink);
+      h += lines.length * line.h;
+      return { b, size, lines, ink, width, line };
     });
     return { out, h: h + (blocks.length - 1) * Math.max(2, s * 0.08) };
   };
@@ -216,15 +239,57 @@ export function drawWords(g: Graphics, ctx: Ctx, area: Box, view: View): void {
   // Whatever still doesn't fit (a main text in a strip): as many lines as fit.
   let y = box.y + 1 + Math.max(0, (room - best.h) / 2);
   const gap = Math.max(2, scale * 0.08);
-  for (const { b, size, lines } of best.out) {
-    for (const line of lines) {
-      if (y + size * LH > box.y + box.h + 0.5 && y > box.y + 1) return;
+  for (const { b, size, lines, ink, width, line } of best.out) {
+    for (const text of lines) {
+      // A line that would reach past the bottom (a main text in a strip) is left out, with the rest.
+      if (y + line.base + ink.descent > box.y + box.h) return;
       const font = { ...fontOf(b, size), color: b.color };
-      kit.drawTracked(g, kit.truncate(g, line, box.w, font), box.x, y + size * 0.92, font);
-      y += size * LH;
+      kit.drawTracked(g, kit.truncate(g, text, width, font), box.x + ink.left, y + line.base, font);
+      y += line.h;
     }
     y += gap;
   }
+}
+
+/** How far a text's glyphs reach beyond its origin and advance, and above and below its baseline, in px. */
+export interface Ink {
+  left: number;
+  right: number;
+  ascent: number;
+  descent: number;
+}
+
+const inkCache = new Map<string, Ink>();
+
+/**
+ * The most any of the text's characters reach out of their box in this
+ * font: left of where they start, right of where the next one starts, above
+ * and below the baseline. Measured per character and kept, so it is cheap.
+ */
+export function inkExtent(g: Graphics, text: string, size: number, family: string): Ink {
+  const font = `${size}px "${family}"`;
+  const out: Ink = { left: 0, right: 0, ascent: size * 0.75, descent: size * 0.2 };
+  for (const ch of new Set(text)) {
+    const key = `${font}\n${ch}`;
+    let m = inkCache.get(key);
+    if (!m) {
+      if (g.font !== font) g.font = font;
+      const t = g.measureText(ch);
+      m = {
+        left: Math.max(0, t.actualBoundingBoxLeft || 0),
+        right: Math.max(0, (t.actualBoundingBoxRight || 0) - t.width),
+        ascent: t.actualBoundingBoxAscent || 0,
+        descent: t.actualBoundingBoxDescent || 0,
+      };
+      if (inkCache.size > 20_000) inkCache.clear();
+      inkCache.set(key, m);
+    }
+    out.left = Math.max(out.left, Math.ceil(m.left));
+    out.right = Math.max(out.right, Math.ceil(m.right));
+    out.ascent = Math.max(out.ascent, m.ascent);
+    out.descent = Math.max(out.descent, m.descent);
+  }
+  return out;
 }
 
 /** Paints a view: the code where it fits, the words next to it. */

@@ -96,13 +96,13 @@ export interface WatchDeps extends Partial<Omit<ConnDeps, 'signal' | 'agent'>> {
 }
 
 /** What `watch` does, with what it uses injectable for tests. Returns its stop. */
-export function startWatch(ctx: SourceContext<NtfySourceOptions>, emit: (d: NtfyData) => void, deps: WatchDeps = {}): () => void {
+export function startWatch(ctx: SourceContext<NtfySourceOptions>, emit: (d: NtfyData) => void, deps: WatchDeps = {}): () => Promise<void> {
   const o = ctx.options;
   const topics = validTopics(o.topics);
   const server = hostOf(o.url);
   if (!topics.length || !o.url.trim()) {
     emit({ state: 'unconfigured', server, topics: [], shares: [] });
-    return () => {};
+    return async () => {};
   }
   const ac = new AbortController();
   const stopAll = () => ac.abort();
@@ -122,16 +122,21 @@ export function startWatch(ctx: SourceContext<NtfySourceOptions>, emit: (d: Ntfy
       if (!ac.signal.aborted) emit({ ...status, server, topics, shares });
     }, deps.emitDelayMs ?? 100);
   };
-  const write = async () => {
+  // Writes one after another (two at once would race on the same .tmp file); `writing` is the last.
+  let writing: Promise<void> = Promise.resolve();
+  const write = (): Promise<void> => {
     saveTimer = undefined;
     const body: Saved = { v: 1, sig, ...(lastId ? { lastId } : {}), shares };
-    try {
-      await mkdir(ctx.cacheDir, { recursive: true });
-      await writeFile(`${file}.tmp`, JSON.stringify(body));
-      await rename(`${file}.tmp`, file);
-    } catch {
-      /* kept in memory only */
-    }
+    writing = writing.then(async () => {
+      try {
+        await mkdir(ctx.cacheDir, { recursive: true });
+        await writeFile(`${file}.tmp`, JSON.stringify(body));
+        await rename(`${file}.tmp`, file);
+      } catch {
+        /* kept in memory only */
+      }
+    });
+    return writing;
   };
   const save = () => {
     if (saveTimer) return;
@@ -188,14 +193,16 @@ export function startWatch(ctx: SourceContext<NtfySourceOptions>, emit: (d: Ntfy
     });
   })();
 
-  return () => {
+  // Kiosko calls it and moves on; it resolves once what was pending is on file (the tests wait for it).
+  return (): Promise<void> => {
     ac.abort();
     ctx.signal.removeEventListener('abort', stopAll);
     clearTimeout(emitTimer);
     if (saveTimer) {
       clearTimeout(saveTimer);
-      void write();
+      return write();
     }
+    return writing;
   };
 }
 

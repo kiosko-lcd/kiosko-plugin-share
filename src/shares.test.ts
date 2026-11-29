@@ -5,7 +5,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { liveShares, NEWEST_MS, pickIndex, readPayload, sharesFromPush, isFresh, type Share } from './shares.ts';
@@ -126,6 +126,15 @@ function fakeNtfy(body: string, seen: { url?: string; headers?: Record<string, s
   }) as typeof fetch;
 }
 
+/** Waits until `ok()` holds (checked every few ms), failing after `ms`: no fixed sleeps that a slow runner outruns. */
+async function until(ok: () => boolean, what: string, ms = 5000): Promise<void> {
+  const end = Date.now() + ms;
+  while (!ok()) {
+    if (Date.now() > end) throw new Error(`timed out waiting for ${what}`);
+    await new Promise((r) => setTimeout(r, 5));
+  }
+}
+
 const ctxOf = (cacheDir: string, options: Partial<NtfySourceOptions>) => {
   const ac = new AbortController();
   const logs: string[] = [];
@@ -149,14 +158,16 @@ test('share/ntfy: a fake stream becomes shares, newest first; deletions apply; k
     const emitted: NtfyData[] = [];
     const { ctx, ac } = ctxOf(dir, {});
     const stop = startWatch(ctx, (d) => emitted.push(d), { fetch: fakeNtfy(FIXTURE, seen), emitDelayMs: 5, saveDelayMs: 5 });
-    await new Promise((r) => setTimeout(r, 80));
+    // Every line delivered: the last event of the fixture is the deletion of m2.
+    await until(() => emitted.at(-1)?.state === 'live' && emitted.at(-1)!.shares.length === 4 && !emitted.at(-1)!.shares.some((s) => s.id === 'ntfy:m2'), 'the stream');
     const last = emitted.at(-1)!;
     assert.equal(last.state, 'live');
     assert.equal(last.server, 'ntfy.sh');
     assert.deepEqual(last.shares.map((s) => s.id), ['ntfy:m5', 'ntfy:m4', 'ntfy:m3', 'ntfy:m1'], 'm2 was deleted');
     assert.equal(seen.url, 'https://ntfy.sh/share-to-panel-k3x9/json?since=3600s');
     assert.equal(seen.headers?.authorization, 'Bearer tk_secret');
-    stop();
+    // Stopping writes what is pending and says when it is on file.
+    await stop();
     ac.abort();
     const saved = JSON.parse(readFileSync(cacheFileOf(dir), 'utf8')) as { lastId: string; shares: Share[] };
     assert.equal(saved.lastId, 'd1');
@@ -167,11 +178,29 @@ test('share/ntfy: a fake stream becomes shares, newest first; deletions apply; k
     const again: NtfyData[] = [];
     const second = ctxOf(dir, {});
     const stop2 = startWatch(second.ctx, (d) => again.push(d), { fetch: fakeNtfy('', seen2), emitDelayMs: 5 });
-    await new Promise((r) => setTimeout(r, 40));
+    await until(() => !!again.length && !!seen2.url, 'the restart');
     assert.equal(again[0]!.shares.length, 4);
     assert.equal(seen2.url, 'https://ntfy.sh/share-to-panel-k3x9/json?since=d1');
-    stop2();
+    await stop2();
     second.ac.abort();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('share/ntfy: when the server ends the stream, what came is on file without stopping', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'share-ntfy-'));
+  try {
+    const { ctx, ac } = ctxOf(dir, {});
+    let calls = 0;
+    // The whole fixture, then the server closes; the reconnect waits until the end of the test.
+    const closing = (async () => (calls++, new Response(FIXTURE, { status: 200 }))) as typeof fetch;
+    const stop = startWatch(ctx, () => {}, { fetch: closing, saveDelayMs: 5, emitDelayMs: 5, sleep: (_ms, signal) => new Promise((r) => signal.addEventListener('abort', () => r(), { once: true })) });
+    await until(() => existsSync(cacheFileOf(dir)) && JSON.parse(readFileSync(cacheFileOf(dir), 'utf8')).lastId === 'd1', 'the cache file');
+    assert.equal(calls, 1);
+    assert.equal((JSON.parse(readFileSync(cacheFileOf(dir), 'utf8')) as { shares: Share[] }).shares.length, 4);
+    await stop();
+    ac.abort();
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -188,7 +217,7 @@ test('share/ntfy: without a topic it says so and connects nowhere; a refused tok
     const refused: NtfyData[] = [];
     const { ctx, ac } = ctxOf(dir, {});
     startWatch(ctx, (d) => refused.push(d), { fetch: (async () => new Response('{"error":"unauthorized"}', { status: 401 })) as never, emitDelayMs: 5 });
-    await new Promise((r) => setTimeout(r, 40));
+    await until(() => refused.at(-1)?.state === 'auth', 'the refusal');
     assert.equal(refused.at(-1)!.state, 'auth');
     assert.equal(refused.at(-1)!.error, 'HTTP 401: unauthorized');
     ac.abort();
