@@ -1,7 +1,7 @@
 /**
  * The widgets:
  *
- * - **Pásalo al panel** (`share/qr`): the newest link or text sent with a
+ * - **Share to panel** («Pásalo al panel», `share/qr`): the newest link or text sent with a
  *   push (`POST /api/push/<name>`) or to an ntfy topic, big with its QR;
  *   the last few take turns. It keeps its tile for a minute when a new one
  *   comes, goes away when it runs out, and passes its turn while there is
@@ -33,9 +33,9 @@ const domainsOption = () =>
     help: L(
       'Empty: any. example.com also allows its subdomains (docs.example.com). A web link to any other domain shows its domain, without a QR.',
       'Vacío: cualquiera. example.com permite también sus subdominios (docs.example.com). Un enlace web a otro dominio muestra el dominio, sin QR.',
-      'Leer: alle. example.com erlaubt auch seine Subdomains (docs.example.com). Ein Weblink zu einer anderen Domain zeigt die Domain, ohne QR.',
+      'Leer: alle. example.com erlaubt auch seine Subdomains (docs.example.com). Ein Weblink zu einer anderen Domain zeigt die Domain, ohne QR-Code.',
       '留空 = 不限。example.com 也包括其子域名（docs.example.com）。指向其他域名的网页链接只显示域名，不生成二维码。',
-      '留空 = 不限。example.com 也包括其子網域（docs.example.com）。指向其他網域的網頁連結只顯示網域，不產生條碼。',
+      '留空 = 不限。example.com 也包括其子網域（docs.example.com）。指向其他網域的網頁連結只顯示網域，不產生 QR 碼。',
     ),
   });
 
@@ -55,11 +55,11 @@ export const qrOptions = t.object({
   }),
   ttlMs: t.duration({
     default: 30 * MIN,
-    label: L('Each share lasts', 'Cada envío dura', 'Jede Freigabe bleibt', '每条分享显示', '每則分享顯示'),
+    label: L('Each share lasts', 'Cada envío dura', 'Jeder Eintrag bleibt', '每条分享显示', '每則分享顯示'),
     help: L(
       'Unless it says otherwise (ttlMs). Then it goes away, and with nothing left the widget passes its turn. 0: until newer ones push it out.',
       'Salvo que el envío diga otra cosa (ttlMs). Luego desaparece y, si no queda nada, el widget cede su turno. 0: hasta que lo desplacen otros más nuevos.',
-      'Sofern sie nichts anderes sagt (ttlMs). Danach verschwindet sie, und ohne weitere überlässt das Widget seinen Platz. 0: bis neuere sie verdrängen.',
+      'Sofern er nichts anderes sagt (ttlMs). Danach verschwindet er, und ohne weitere überlässt das Widget seinen Platz. 0: bis neuere ihn verdrängen.',
       '除非分享本身另有指定（ttlMs）。之后消失；没有剩余分享时，此小组件让出轮播机会。0 = 直到被更新的分享挤掉。',
       '除非分享本身另有指定（ttlMs）。之後消失；沒有剩餘分享時，此小工具讓出輪播機會。0 = 直到被更新的分享擠掉。',
     ),
@@ -68,13 +68,13 @@ export const qrOptions = t.object({
     default: 5,
     min: 1,
     max: 20,
-    label: L('Shares to cycle through', 'Envíos que se alternan', 'Freigaben im Wechsel', '轮流显示的分享数', '輪流顯示的分享數'),
-    help: L('The newest ones still on. 1: only the newest.', 'Los más nuevos que sigan vigentes. 1: solo el más nuevo.', 'Die neuesten, die noch gelten. 1: nur die neueste.', '仍有效的最新几条。1 = 只显示最新一条。', '仍有效的最新幾則。1 = 只顯示最新一則。'),
+    label: L('Shares to cycle through', 'Envíos que se alternan', 'Einträge im Wechsel', '轮流显示的分享数', '輪流顯示的分享數'),
+    help: L('The newest ones still on. 1: only the newest.', 'Los más nuevos que sigan vigentes. 1: solo el más nuevo.', 'Die neuesten, die noch gelten. 1: nur der neueste.', '仍有效的最新几条。1 = 只显示最新一条。', '仍有效的最新幾則。1 = 只顯示最新一則。'),
   }),
   rotateMs: t.duration({
     default: 20_000,
-    label: L('Show each for', 'Mostrar cada uno durante', 'Jede zeigen für', '每条显示', '每則顯示'),
-    help: L('A new one is shown alone for its first minute. 0: always the newest.', 'Uno nuevo se muestra solo durante su primer minuto. 0: siempre el más nuevo.', 'Eine neue wird in ihrer ersten Minute allein gezeigt. 0: immer die neueste.', '新的分享在第一分钟内单独显示。0 = 始终显示最新的。', '新的分享在第一分鐘內單獨顯示。0 = 始終顯示最新的。'),
+    label: L('Show each for', 'Mostrar cada uno durante', 'Jeden Eintrag zeigen für', '每条显示', '每則顯示'),
+    help: L('A new one is shown alone for its first minute. 0: always the newest.', 'Uno nuevo se muestra solo durante su primer minuto. 0: siempre el más nuevo.', 'Ein neuer wird in seiner ersten Minute allein gezeigt. 0: immer der neueste.', '新的分享在第一分钟内单独显示。0 = 始终显示最新的。', '新的分享在第一分鐘內單獨顯示。0 = 始終顯示最新的。'),
     advanced: true,
   }),
   domains: domainsOption(),
@@ -84,9 +84,9 @@ export const qrOptions = t.object({
     help: L(
       'Written under the network name, for whoever can\'t scan. Off: only in the QR.',
       'Escrita bajo el nombre de la red, para quien no pueda escanear. Apagado: solo en el QR.',
-      'Unter dem Netznamen, für alle, die nicht scannen können. Aus: nur im QR.',
+      'Unter dem Netznamen, für alle, die nicht scannen können. Aus: nur im QR-Code.',
       '写在网络名称下方，方便无法扫码的人。关闭 = 只在二维码中。',
-      '寫在網路名稱下方，方便無法掃描的人。關閉 = 只在條碼中。',
+      '寫在網路名稱下方，方便無法掃描的人。關閉 = 只在 QR 碼中。',
     ),
   }),
 });
@@ -119,13 +119,13 @@ function paintShare(g: Graphics, ctx: Ctx, live: Share[], now: number, rotateMs:
 
 export const qr = defineWidget({
   id: 'qr',
-  name: L('Pásalo al panel (share a link)', 'Pásalo al panel', 'Pásalo al panel (Link teilen)', 'Pásalo al panel（分享链接）', 'Pásalo al panel（分享連結）'),
+  name: L('Share to panel', 'Pásalo al panel', 'Ans Panel schicken', '发送到副屏', '傳到面板'),
   description: L(
     'Send a link or a short text from your phone or computer, and the panel shows it big with a QR code another device can scan from across the room: by push (an iOS Shortcut, Android, curl) or an ntfy topic (the phone\'s share menu). Wi-Fi codes become a «join the Wi-Fi» card. Only web, Wi-Fi, phone, e-mail and map links become a QR, and the domain is always in sight.',
     'Envía un enlace o un texto corto desde el móvil o el ordenador y el panel lo muestra en grande con un código QR que otro dispositivo puede escanear desde el otro lado de la sala: por push (un atajo de iOS, Android, curl) o un tema de ntfy (el menú Compartir del móvil). Los códigos de Wi-Fi salen como una tarjeta «Conéctate a la Wi-Fi». Solo los enlaces web, de Wi-Fi, teléfono, correo y mapas se convierten en QR, y el dominio siempre está a la vista.',
-    'Sende einen Link oder einen kurzen Text vom Handy oder Computer, und das Panel zeigt ihn groß mit einem QR-Code, den ein anderes Gerät quer durch den Raum scannt: per Push (iOS-Kurzbefehl, Android, curl) oder über ein ntfy-Thema (das Teilen-Menü des Handys). WLAN-Codes werden zur Karte «Mit dem WLAN verbinden». Nur Web-, WLAN-, Telefon-, E-Mail- und Kartenlinks werden zum QR, und die Domain ist immer zu sehen.',
-    '从手机或电脑发送一个链接或一段短文字，面板就会大字显示，并附上二维码，另一台设备隔着房间也能扫描：通过推送（iOS 快捷指令、Android、curl）或 ntfy 主题（手机的分享菜单）。Wi-Fi 码会显示为“连接 Wi-Fi”卡片。只有网页、Wi-Fi、电话、邮件和地图链接会转成二维码，且域名始终清楚可见。',
-    '從手機或電腦傳送一個連結或一段短文字，面板就會大字顯示，並附上條碼，另一台裝置隔著房間也能掃描：透過推送（iOS 捷徑、Android、curl）或 ntfy 主題（手機的分享選單）。Wi-Fi 碼會顯示為「連線 Wi-Fi」卡片。只有網頁、Wi-Fi、電話、郵件和地圖連結會轉成條碼，且網域始終清楚可見。',
+    'Sende einen Link oder einen kurzen Text vom Handy oder Computer, und das Panel zeigt ihn groß mit einem QR-Code, den ein anderes Gerät quer durch den Raum scannt: per Push (iOS-Kurzbefehl, Android, curl) oder über ein ntfy-Thema (das Teilen-Menü des Handys). WLAN-Codes werden zur Karte «Mit dem WLAN verbinden». Nur Web-, WLAN-, Telefon-, E-Mail- und Kartenlinks werden zum QR-Code, und die Domain ist immer zu sehen.',
+    '从手机或电脑发送一个链接或一段短文字，副屏就会大字显示，并附上二维码，另一台设备隔着房间也能扫描：通过推送（iOS 快捷指令、Android、curl）或 ntfy 主题（手机的分享菜单）。Wi-Fi 码会显示为“连接 Wi-Fi”卡片。只有网页、Wi-Fi、电话、邮件和地图链接会转成二维码，且域名始终清楚可见。',
+    '從手機或電腦傳送一個連結或一段短文字，面板就會大字顯示，並附上 QR 碼，另一台裝置隔著房間也能掃描：透過推送（iOS 捷徑、Android、curl）或 ntfy 主題（手機的分享選單）。Wi-Fi 碼會顯示為「連線 Wi-Fi」卡片。只有網頁、Wi-Fi、電話、郵件和地圖連結會轉成 QR 碼，且網域始終清楚可見。',
   ),
   icon: 'qr-code',
   category: 'productivity',
@@ -148,7 +148,7 @@ export const qr = defineWidget({
     if (!configured(sources, o)) return drawHint(g, ctx, ctx.t(T.NOT_SET_UP), ctx.t(fill(T.SET_UP_HOW, { name: o.pushName.trim() || 'share' })));
     drawHint(g, ctx, ctx.t(T.NOTHING), o.pushName.trim() && pushNameExists(sources[PUSH_SOURCE], o.pushName) ? `POST /api/push/${o.pushName.trim()}` : undefined);
   },
-  demo: ({ now }) => ({ options: { pushName: 'share' }, sources: { [PUSH_SOURCE]: demoPush(now), [NTFY_SOURCE]: demoNtfy(now) } }),
+  demo: ({ now, locale }) => ({ options: { pushName: 'share' }, sources: { [PUSH_SOURCE]: demoPush(now, locale), [NTFY_SOURCE]: demoNtfy(now, locale) } }),
 });
 
 export const callOptions = t.object({
@@ -186,9 +186,9 @@ export const call = defineWidget({
   description: L(
     'The Teams, Google Meet, Zoom or Jitsi link of your next meeting as a QR, a few minutes before it starts: join from the phone or the tablet with one scan. From the Calendar plugin, when its events carry the link; otherwise it passes its turn.',
     'El enlace de Teams, Google Meet, Zoom o Jitsi de tu próxima reunión como QR, unos minutos antes de que empiece: únete desde el móvil o la tableta con un escaneo. Del plugin Calendario, cuando sus eventos traen el enlace; si no, cede su turno.',
-    'Der Teams-, Google-Meet-, Zoom- oder Jitsi-Link deines nächsten Termins als QR, ein paar Minuten vor Beginn: mit einem Scan vom Handy oder Tablet beitreten. Aus dem Kalender-Plugin, wenn seine Termine den Link enthalten; sonst überlässt es seinen Platz.',
+    'Der Teams-, Google-Meet-, Zoom- oder Jitsi-Link deines nächsten Termins als QR-Code, ein paar Minuten vor Beginn: mit einem Scan vom Handy oder Tablet beitreten. Aus dem Kalender-Plugin, wenn seine Termine den Link enthalten; sonst überlässt es seinen Platz.',
     '在下一场会议开始前几分钟，把它的 Teams、Google Meet、Zoom 或 Jitsi 链接显示为二维码：用手机或平板扫一下就能加入。来自日历插件（其事件包含链接时）；否则让出轮播机会。',
-    '在下一場會議開始前幾分鐘，把它的 Teams、Google Meet、Zoom 或 Jitsi 連結顯示為條碼：用手機或平板掃一下就能加入。來自行事曆外掛（其活動包含連結時）；否則讓出輪播機會。',
+    '在下一場會議開始前幾分鐘，把它的 Teams、Google Meet、Zoom 或 Jitsi 連結顯示為 QR 碼：用手機或平板掃一下就能加入。來自行事曆外掛（其活動包含連結時）；否則讓出輪播機會。',
   ),
   icon: 'video',
   category: 'productivity',
@@ -207,5 +207,5 @@ export const call = defineWidget({
     if (c && paintShare(g, ctx, [c], ctx.now, 0, [], false)) return;
     drawHint(g, ctx, ctx.t(T.NO_CALL));
   },
-  demo: ({ now }) => ({ sources: { [CALENDAR_SOURCE]: demoMeetings(now) } }),
+  demo: ({ now, locale }) => ({ sources: { [CALENDAR_SOURCE]: demoMeetings(now, locale) } }),
 });

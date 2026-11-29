@@ -93,3 +93,15 @@ test('empty: nothing live passes the turn; not set up and refused are worth seei
   assert.equal(render(v['not set up']!, { locale: 'es' }).texts.join(' '), 'Pásalo al panel: sin configurar Crea el push «share» en Ajustes → Push, o un tema de ntfy en Fuentes de datos');
   assert.deepEqual(render(v.refused!).texts, ['ntfy.example.com refused the token', 'HTTP 401: unauthorized']);
 });
+
+test('the name in each language: «Pásalo al panel» only in Spanish', async () => {
+  const plugin = (await import('./index.ts')).default;
+  const names = [plugin.name, qr.name, plugin.templates![0]!.name] as Record<string, string>[];
+  for (const n of names) assert.deepEqual(n, { en: 'Share to panel', es: 'Pásalo al panel', de: 'Ans Panel schicken', 'zh-Hans': '发送到副屏', 'zh-Hant': '傳到面板' });
+  // Drawn in the tile when nothing is set up, in each language.
+  const shown = (locale: string) => renderWidget(qr, { size: { w: 480, h: 240 }, locale, now: NOW, sources: variants().find(([n]) => n === 'not set up')![1] }).texts.join(' ');
+  const first = ['Share to panel: not set up', 'Pásalo al panel: sin configurar', 'Ans Panel schicken: nicht eingerichtet', '发送到副屏：尚未设置', '傳到面板：尚未設定'];
+  ['en', 'es', 'de', 'zh-Hans', 'zh-Hant'].forEach((l, i) => assert.ok(shown(l).startsWith(first[i]!), `${l}: ${shown(l)}`));
+  // The demo speaks the language too (the store's pictures are painted with it).
+  assert.ok(renderWidget(qr, { size: { w: 480, h: 240 }, locale: 'de', now: NOW }).texts.includes('Kiosko-Plugin-Store'));
+});

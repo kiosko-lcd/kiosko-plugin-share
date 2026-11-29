@@ -1,10 +1,10 @@
 # kiosko-plugin-share
 
-**Pásalo al panel**: send a link or a short text from your phone or computer, and the panel shows it big with a **QR code** another device can scan from across the room. Handy for the recipe on your laptop that the tablet in the kitchen should open, the guests' Wi-Fi, a phone number to call, or the next video call's join link.
+**Share to panel** (in Spanish, «Pásalo al panel»): send a link or a short text from your phone or computer, and the panel shows it big with a **QR code** another device can scan from across the room. Handy for the recipe on your laptop that the tablet in the kitchen should open, the guests' Wi-Fi, a phone number to call, or the next video call's join link.
 
 A plugin for [Kiosko](https://github.com/kiosko-lcd/kiosko), the widget mosaic for small USB LCD panels.
 
-![Pásalo al panel](docs/qr.png)
+![Share to panel](docs/qr.png)
 
 ## Install
 
@@ -31,7 +31,7 @@ Any of these, or all of them together:
 
 ## Widgets
 
-### Pásalo al panel — `share/qr`
+### Share to panel — `share/qr`
 
 ![A Wi-Fi network](docs/wifi.png)
 
@@ -59,7 +59,7 @@ The last few shares still on take turns (**Shares to cycle through**, 5; **Show 
 
 ![Next call's link](docs/call.png)
 
-The next meeting's Teams, Google Meet, Zoom or Jitsi link as a QR, from **Show it from** (10 min) before it starts until **…until, after it starts** (15 min; 0: until it ends): join from the phone or the tablet with one scan. It keeps its tile in the two minutes around the start. Put it in the same tile as **Pásalo al panel** (the plugin's page template does): each passes its turn while it has nothing.
+The next meeting's Teams, Google Meet, Zoom or Jitsi link as a QR, from **Show it from** (10 min) before it starts until **…until, after it starts** (15 min; 0: until it ends): join from the phone or the tablet with one scan. It keeps its tile in the two minutes around the start. Put it in the same tile as **Share to panel** (the plugin's page template does): each passes its turn while it has nothing.
 
 It reads the Calendar plugin's `calendar/events` source and finds the link in whatever its events carry: a `joinUrl`, `conferenceUrl`, `url`, `location` or `description` field. Calendar 0.4.1 keeps only the title and the times of each event, so until it passes the location or the description on, this widget has nothing to show and simply passes its turn. Without the Calendar plugin it does the same. A widget of its own, so a calendar that can't be read never holds back the shares.
 
@@ -145,7 +145,7 @@ The phone can't reach `127.0.0.1:7420` on the Kiosko machine, so the Shortcut ru
      --data-binary @- http://127.0.0.1:7420/api/push/share
    ```
 
-Share a page from Safari (or a text from Notes) → *Pásalo al panel*. Name the Shortcut as you like; Siri runs it by that name too («Pásalo al panel» with the clipboard as input: replace *Shortcut Input* with *Get Clipboard*).
+Share a page from Safari (or a text from Notes) → *Share to panel*. Name the Shortcut as you like; Siri runs it by that name too («Share to panel» with the clipboard as input: replace *Shortcut Input* with *Get Clipboard*).
 
 Without SSH, send it to an ntfy topic instead: **Get Contents of URL** → `https://ntfy.sh/<topic>`, method POST, request body *File* with the Shortcut Input.
 
@@ -192,7 +192,7 @@ npm test          # node:test: the QR codes decoded back with jsQR, the filters,
 npm run check     # TypeScript
 npm run build     # dist/index.js, what Kiosko loads
 node --conditions=source scripts/shots.ts /tmp/share-shots en es zh-Hans   # every widget at every size, to look at
-node --conditions=source scripts/docs.ts   # the pictures in docs/
+kiosko plugins manifest . && node --conditions=source scripts/docs.ts   # the manifest, and the pictures in docs/ in every language
 ```
 
 To try it in a running Kiosko without publishing: `kiosko plugins link .` and restart Kiosko; or in a [sandbox](https://github.com/kiosko-lcd/kiosko/blob/main/docs/sandbox.md) that never touches the Kiosko you use every day.
