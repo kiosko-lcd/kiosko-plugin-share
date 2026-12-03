@@ -9,7 +9,7 @@
     "zh-Hans": "发送到副屏",
     "zh-Hant": "傳到面板"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": {
     "en": "Send a link or a short text from your phone or computer, and the panel shows it big with a QR code another device can scan from across the room. By push (an iOS Shortcut, Android, curl), an ntfy topic (the phone's share menu) or your calendar (the next call's Teams, Meet, Zoom or Jitsi link). Wi-Fi codes become a «join the Wi-Fi» card.",
     "es": "Envía un enlace o un texto corto desde el móvil o el ordenador y el panel lo muestra en grande con un código QR que otro dispositivo puede escanear desde el otro lado de la sala. Por push (un atajo de iOS, Android, curl), un tema de ntfy (el menú Compartir del móvil) o tu calendario (el enlace de Teams, Meet, Zoom o Jitsi de la próxima llamada). Los códigos de Wi-Fi salen como una tarjeta «Conéctate a la Wi-Fi».",
@@ -678,7 +678,7 @@
     "docs": "https://github.com/kiosko-lcd/kiosko-plugin-share#readme"
   },
   "resources": {
-    "memoryMb": 10,
-    "cpu": "low"
+    "memoryMb": 105,
+    "cpu": "medium"
   }
 }

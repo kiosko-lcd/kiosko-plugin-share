@@ -40,7 +40,7 @@ export default definePlugin({
   permissions: { network: ['ntfy.sh', 'user'] },
   // Kiosko's pushes (0.2.12 and later) and the next call's link, when the Calendar plugin is there.
   optional: ['core/push', 'calendar/events'],
-  resources: { memoryMb: 10, cpu: 'low' },
+  resources: { memoryMb: 105, cpu: 'medium' },
   widgets: [qr, call],
   sources: [ntfySource],
   templates: [
