@@ -1,6 +1,6 @@
 {
   "name": "kiosko-plugin-share",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Share to panel (Pásalo al panel): send a link or a short text from your phone or computer and a small USB LCD panel shows it big, with a QR code another device can scan from across the room. From Kiosko's push API, an ntfy topic (your phone's share menu) or the next video call in your calendar; Wi-Fi codes become a «join the Wi-Fi» card.",
   "type": "module",
   "license": "MIT",

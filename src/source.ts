@@ -13,7 +13,7 @@ import { L } from './i18n.ts';
 import { baseUrl, hostOf, runNtfy, validTopics, type ConnDeps, type ConnState, type NtfyEvent } from './ntfy.ts';
 import type { Share } from './shares.ts';
 
-export const VERSION = '0.1.1';
+export const VERSION = '0.1.2';
 export const AGENT = `kiosko-plugin-share/${VERSION}`;
 export const NTFY_SOURCE = 'share/ntfy';
 /** Shares kept by the source (the widgets show the newest few of them). */
