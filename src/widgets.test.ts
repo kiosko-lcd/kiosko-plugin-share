@@ -91,7 +91,8 @@ test('empty: nothing live passes the turn; not set up and refused are worth seei
   assert.equal(st('urgent', v.link!, NOW), false);
   assert.deepEqual(render(v.nothing!).texts, ['Nothing shared', 'POST /api/push/share']);
   assert.equal(render(v['not set up']!, { locale: 'es' }).texts.join(' '), 'Pásalo al panel: sin configurar Crea el push «share» en Ajustes → Push, o un tema de ntfy en Fuentes de datos');
-  assert.deepEqual(render(v.refused!).texts, ['ntfy.example.com refused the token', 'HTTP 401: unauthorized']);
+  // Joined: where the line breaks depends on the font's measuring, not on what it says.
+  assert.equal(render(v.refused!).texts.join(' '), 'ntfy.example.com refused the token HTTP 401: unauthorized');
 });
 
 test('the name in each language: «Pásalo al panel» only in Spanish', async () => {
